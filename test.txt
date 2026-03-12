@@ -1,0 +1,148 @@
+addi r1 0 then  bz r1 2 then addi r5 99 then addi r6 44 
+14400000
+28040001
+15400063
+1580002C
+----------------------------------
+addi r1 0 then  bgz r1 2 then addi r5 99 then addi r6 44 
+14400001
+2C040002
+15400063
+1580002C
+-------------------
+ADDI R3 15 then sw r3,1(r7) then ldw r6 , 1(r7)
+14C0000F
+1CDC0001
+219C0001
+--------
+addi r1 4 then jr r1 then addi r5 99 then addi r6 44 then addi r5 99
+14400004
+34040000
+15400063
+1580002C
+15400063
+-----------------
+addi r1 4 then j 3 then addi r5 99 then addi r6 44 then addi r5 99
+14400004
+38000002
+15400063
+1580002C
+15400063
+----------------
+CLL 4 then ADDI R6 6 then bgz 11 then ADDI R1 123 then jr 14
+3C000003
+15800006
+281C0011
+1440007B
+34380000
+------------------------------------
+addi r1 5
+cll 5
+addi r3 r0 10 
+sub r7 r2 r3
+blz r7 2
+addi r10 , 1
+j 5
+add r2 r2 r1
+addi r1 r1 -1
+bgz r1 -2
+jr 14
+
+14400005
+3C000006
+14C0001F
+09C8C000
+301C0002
+16800001
+38000005
+04884000
+14443FFF
+2C043FFE
+34380000
+---------------------------------
+ADDI R1, R0, 5       
+ADDI R2, R0, 10      
+ADDI R3, R0, -3   
+
+; Arithmetic operations
+ADD R4, R1, R2       
+SUB R5, R2, R1       
+CMP R6, R1, R2       
+OR R7, R1, R3      
+
+; Immediate operations
+ORI R8, R1, 12      
+
+; Memory operations
+SW R4, 0(R0)         
+LW R10, 0(R0)     
+
+; Branch
+BZ R6 2 
+ADDI R11, R0, 5     
+ADDI R12, R0, 99     
+
+14400005
+1480000A
+14C03FFD
+05048000
+09484000
+0D848000
+01C4C000
+1204000C
+1D000000
+1A800000
+28180002
+16C00005
+17000063
+----------------------------
+addi r0 r0 10
+addi r1 r0 30
+addi r2 r0 40
+addi r3 r0 50
+sdw r0 0(r10)
+sdw r2 2(r10)
+ldw r6 0(r10)
+ldw r8 2(r10)
+
+1400000A
+14400014
+1480001E
+14C00028
+24240000
+24A40002
+21A40000
+22240002
+
+--------------------------------------------
+DIV:
+ADDI R0, R0, 0        14000000
+ADDI R1, R0, 17       14400011
+ADDI R2, R0, 5        14800005
+ADD  R3, R1, R0       04C40000
+CLL  4                3C000004
+// (nop or unused)    00000000
+// (nop or unused)    00000000
+J    10               3800000A
+SUB  R4, R3, R2       090C8000
+BLZ  R4, 4            30100004
+ADDI R3, R4, 0        14D00000
+ADDI R0, R0, 1        14000001
+J    -4               38003FFC
+JR   R14              37800000
+
+14000000
+14400011 
+14800005 
+04C40000
+3C000002
+3800000A
+090C8000
+30100004
+14D00000
+14000001
+38003FFC
+34380000
+
+
+
